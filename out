@@ -1,0 +1,27 @@
+diff --git a/hello_world/app.py b/hello_world/app.py
+index a01cf47..02e34dc 100644
+--- a/hello_world/app.py
++++ b/hello_world/app.py
+@@ -7,6 +7,9 @@ import asyncio
+ 
+ try:
+     TOKEN = os.environ["BOT_TOKEN"]
++    CONTACT_FLOW_ID = os.environ["CONTACT_FLOW_ID"]
++    INSTANCE_ID = os.environ["INSTANCE_ID"]
++    QUEUE_ID = os.environ["QUEUE_ID"]
+ except KeyError:
+     raise RuntimeError("TOKEN not set")
+ 
+@@ -28,9 +31,9 @@ async def send_page(user: str, msg: telegram.Message) -> None:
+         return
+     await msg.reply_text(f"Sending a page to {user}")
+     CONNECT_CLIENT.start_outbound_voice_contact(
+-        ContactFlowId="f8a9c7b7-a15f-4002-a429-6c13d76161ae",
+-        InstanceId="483ec786-45ff-471f-8803-e744ccfa28fa",
+-        QueueId="a692e859-ae4b-4431-a59e-21c2db2c2623",
++        ContactFlowId=CONTACT_FLOW_ID,
++        InstanceId=INSTANCE_ID,
++        QueueId=QUEUE_ID,
+         DestinationPhoneNumber=phone_number,
+     )
+ 
